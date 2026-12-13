@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Guitar, Heart, MapPin, MessageSquare, Music2, Phone } from "lucide-react";
+import { ArrowRight, Brain, Check, Guitar, Heart, MapPin, MessageSquare, Music2, Phone, Smile, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,32 +9,56 @@ import { meta } from "@/components/InfoPage";
 import { lessonInquirySchema, lessonSms } from "@/lib/lesson-inquiry";
 
 export const Route = createFileRoute("/lessons")({
-  head: () => meta("Beginner Guitar Lessons in Edmonton", "Patient guitar lessons for kids and adults in SE & SW Edmonton. Learn at our Watt home studio or in your home. Check availability with Bespoke Music.", "/lessons"),
+  head: () => ({
+    ...meta("Beginner Guitar Lessons in Edmonton for Kids & Adults", "Patient, step-by-step guitar lessons in southwest & southeast Edmonton. Watt home studio from $25, or in-home in Watt, Summerside, Aurora & Charlesworth.", "/lessons"),
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "MusicSchool",
+        name: "Bespoke Music Guitar Lessons",
+        url: "https://bespokemusic.app/lessons",
+        telephone: "+1-780-263-8028",
+        priceRange: "$25–$35 per 30-minute lesson",
+        address: { "@type": "PostalAddress", addressLocality: "Edmonton", addressRegion: "AB", addressCountry: "CA" },
+        areaServed: AREAS.map(name => ({ "@type": "Place", name: `${name}, Edmonton, AB` })),
+      }),
+    }],
+  }),
   component: Lessons,
 });
+
+const AREAS = ["Watt", "Summerside", "Aurora", "Charlesworth"];
+
+const BENEFITS = [
+  { icon: Brain, title: "A workout for the whole brain", text: "Playing an instrument combines listening, reading and fine finger movement at once — researchers describe it as an intense multisensory experience." },
+  { icon: Sparkles, title: "Linked to sharper thinking in kids", text: "A 2022 review of 34 studies covering nearly 6,000 children and teens found learning an instrument was associated with gains in thinking skills and school achievement." },
+  { icon: Heart, title: "It’s never too late to start", text: "In one study, adults aged 61–85 with no musical background improved their verbal memory after just four months of instrument training." },
+  { icon: Smile, title: "A screen-free skill for life", text: "A guitar goes anywhere. A few chords are enough to play along with thousands of songs — at home, around a campfire or with friends." },
+];
 
 function Lessons() {
   return <article className="mx-auto max-w-5xl">
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm">
-      <span className="flex items-center gap-2 text-muted-foreground"><MapPin className="size-4" /> SE & SW Edmonton</span>
+      <span className="flex items-center gap-2 text-muted-foreground"><MapPin className="size-4" /> Watt · Summerside · Aurora · Charlesworth</span>
       <Link to="/" className="inline-flex min-h-11 items-center gap-2 font-medium text-primary">Open Songbook <ArrowRight className="size-4" /></Link>
     </div>
     <section className="overflow-hidden rounded-3xl border border-border bg-secondary/45 p-6 sm:p-10 lg:p-12">
       <div className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Bespoke Music · Guitar lessons</p>
-          <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Your first chord.<br /><span className="text-primary">Your favourite song.</span></h1>
-          <p className="mt-5 text-lg font-medium">Beginner guitar lessons for kids & adults.</p>
-          <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">Patient, step-by-step guidance in Edmonton. Learn acoustic or electric guitar at your pace — no experience needed, no exam pressure.</p>
+          <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">Beginner guitar lessons in Edmonton <span className="text-primary">for kids & adults.</span></h1>
+          <p className="mt-5 text-lg font-medium">Play your first favourite song — patiently, step by step, with no exam pressure.</p>
+          <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">Learn acoustic or electric guitar at our Watt home studio in southwest Edmonton, or in your own home in Watt, Summerside, Aurora or Charlesworth. No experience needed.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button asChild className="h-12 rounded-full px-6"><a href="#lesson-inquiry">Check Availability <ArrowRight /></a></Button>
             <Button asChild variant="outline" className="h-12 rounded-full px-6"><a href="sms:+17802638028"><MessageSquare /> Text Us</a></Button>
           </div>
-          <p className="mt-4 text-xs text-muted-foreground">30-minute lessons · Once a week · Parents welcome</p>
+          <p className="mt-4 text-xs text-muted-foreground">From $25 per 30-minute lesson · Mon–Fri after 5:00 PM · Parents welcome</p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8">
           <Guitar className="mb-6 size-12 text-primary" strokeWidth={1.3} aria-hidden="true" />
-          <p className="font-display text-2xl font-semibold">Small steps.<br />Music that feels like you.</p>
+          <p className="font-display text-2xl font-semibold">Your first chord.<br />Your favourite song.</p>
           <ul className="mt-5 space-y-3 text-sm text-muted-foreground">{["Get comfortable holding and tuning your guitar", "Build chords and a steady strumming rhythm", "Put it together with songs you enjoy"].map(item => <li key={item} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}</ul>
         </div>
       </div>
@@ -58,12 +82,33 @@ function Lessons() {
       </div>
     </section>
 
+    <section className="mt-12 rounded-3xl border border-border bg-secondary/45 p-6 sm:p-8" aria-labelledby="lesson-areas">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Close to home</p>
+      <h2 id="lesson-areas" className="mt-2 font-display text-3xl font-semibold">Where we teach in Edmonton.</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">We keep in-home lessons to four neighbourhoods near our studio, so we arrive on time and never rush your lesson.</p>
+      <ul className="mt-5 flex flex-wrap gap-2">{AREAS.map(area => <li key={area} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium"><MapPin className="size-4 text-primary" aria-hidden="true" />{area}</li>)}</ul>
+      <p className="mt-5 text-sm text-muted-foreground"><strong className="text-foreground">Live somewhere else in Edmonton?</strong> We don’t travel outside these four areas, but you’re welcome at our Watt home studio, near Ellerslie in southwest Edmonton.</p>
+    </section>
+
+    <section className="mt-12" aria-labelledby="guitar-benefits">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Why learn guitar?</p>
+      <h2 id="guitar-benefits" className="mt-2 font-display text-3xl font-semibold">More than a hobby.</h2>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">{BENEFITS.map(({ icon: Icon, title, text }) => <div key={title} className="rounded-2xl border border-border bg-card p-6"><Icon className="mb-3 size-6 text-primary" aria-hidden="true" /><h3 className="font-display text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}</div>
+      <p className="mt-4 text-xs text-muted-foreground">Sources: <a className="underline" href="https://ncbi.nlm.nih.gov/pmc/articles/PMC2996135/" target="_blank" rel="noopener noreferrer">Wan & Schlaug, 2010</a> · <a className="underline" href="https://doi.org/10.1016/j.edurev.2022.100436" target="_blank" rel="noopener noreferrer">Román-Caballero et al., 2022</a> · <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7927292/" target="_blank" rel="noopener noreferrer">Guo et al., 2020</a>. Research on instrument learning in general; individual results vary.</p>
+      <Button asChild className="mt-6 h-12 rounded-full px-6"><a href="#lesson-inquiry">Check Availability <ArrowRight /></a></Button>
+    </section>
+
+    <section className="mt-12" aria-labelledby="lesson-steps">
+      <h2 id="lesson-steps" className="font-display text-3xl font-semibold">Getting started is simple.</h2>
+      <ol className="mt-6 grid gap-4 sm:grid-cols-3">{[["Tell us when you’re free", "Answer a few quick questions and share your preferred weekday evenings."], ["We reply with openings", "We text you back with lesson times that match — no obligation."], ["Start playing", "Your first lesson covers holding, tuning and your very first chords."]].map(([title, text], i) => <li key={title} className="rounded-2xl border border-border bg-card p-6"><span className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{i + 1}</span><h3 className="mt-4 font-display text-lg font-semibold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{text}</p></li>)}</ol>
+    </section>
+
     <section className="mt-12 grid gap-8 md:grid-cols-2">
       <div><Heart className="mb-3 size-6 text-primary" /><h2 className="font-display text-2xl font-semibold">Encouragement, not pressure.</h2><p className="mt-3 leading-relaxed text-muted-foreground">We focus on a comfortable start, clear explanations and music you enjoy. Lessons are led by Charles Magno, who holds a Bachelor of Secondary Education.</p><p className="mt-3 text-sm text-muted-foreground">Parents are welcome to stay during a child’s lesson. New home-studio students should bring photo ID to the first lesson.</p></div>
       <div className="rounded-2xl bg-secondary/55 p-6"><Music2 className="mb-3 size-6 text-primary" /><h2 className="font-display text-2xl font-semibold">Keep practising between lessons.</h2><p className="mt-3 leading-relaxed text-muted-foreground">Our Bespoke Music songbook helps you keep your chords, lyrics and tabs together, organise playlists and tune your guitar. Free during Beta — for students and anyone who loves to play.</p><Link to="/" className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-primary">Try the Songbook <ArrowRight className="size-4" /></Link></div>
     </section>
     <Inquiry />
-    <section className="mt-10 space-y-4 text-sm"><h2 className="font-display text-2xl font-semibold">Before your first lesson</h2><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">Do I need experience?</summary><p className="mt-3 text-muted-foreground">No. We welcome complete beginners, kids and adults. We start with the basics and move at your pace.</p></details><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">How do I book?</summary><p className="mt-3 text-muted-foreground">Lessons run Monday to Friday, from 5:00 PM onwards (Edmonton time). Send your preferred days and times with your real name and phone number. We’ll get back to you with available openings. An inquiry is not a confirmed booking.</p></details></section>
+    <section className="mt-10 space-y-4 text-sm"><h2 className="font-display text-2xl font-semibold">Before your first lesson</h2><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">Do I need experience?</summary><p className="mt-3 text-muted-foreground">No. We welcome complete beginners, kids and adults. We start with the basics and move at your pace.</p></details><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">Do you come to my neighbourhood?</summary><p className="mt-3 text-muted-foreground">In-home lessons are available only in Watt, Summerside, Aurora and Charlesworth. If you live elsewhere in Edmonton, lessons take place at our Watt home studio in southwest Edmonton, near Ellerslie.</p></details><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">Do I need my own guitar?</summary><p className="mt-3 text-muted-foreground">Having a guitar to practise on at home helps you progress between lessons. Not sure what to get? Ask us when you message — we’re happy to suggest a beginner-friendly option.</p></details><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">How do I book?</summary><p className="mt-3 text-muted-foreground">Lessons run Monday to Friday, from 5:00 PM onwards (Edmonton time). Send your preferred days and times with your real name and phone number. We’ll get back to you with available openings. An inquiry is not a confirmed booking.</p></details></section>
   </article>;
 }
 
@@ -85,7 +130,7 @@ function Inquiry() {
       <div className="space-y-2"><Label htmlFor="lesson-email">Email (optional)</Label><Input id="lesson-email" name="email" type="email" maxLength={254} autoComplete="email" className="h-12" /></div>
       <Choices name="student" legend="Who are lessons for?" options={["My child", "Myself", "Family"]} />
       <Choices name="level" legend="Guitar experience" options={["No experience yet", "Know a few chords", "Returning after a break"]} />
-      <Choices name="location" legend="Where would you like lessons?" options={["Watt home studio", "In-home lessons"]} />
+      <div><Choices name="location" legend="Where would you like lessons?" options={["Watt home studio", "In-home lessons"]} /><p className="mt-2 text-xs text-muted-foreground">In-home lessons are available only in Watt, Summerside, Aurora and Charlesworth.</p></div>
       <Choices name="goal" legend="What would you like to learn?" options={["Play favourite songs", "Chords and strumming", "Learn for fun", "Not sure yet"]} />
       <div className="space-y-2"><Label htmlFor="lesson-availability">Your preferred days & times *</Label><Input id="lesson-availability" name="availability" required minLength={2} maxLength={200} placeholder="e.g. Tuesday or Thursday after 6:00 PM" className="h-12" /><p className="text-xs text-muted-foreground">Mon–Fri, from 5:00 PM onwards. Share a few options if you can.</p></div>
       <div className="space-y-2"><Label htmlFor="lesson-note">Student’s age or anything else (optional)</Label><Textarea id="lesson-note" name="note" maxLength={500} rows={3} /></div>
