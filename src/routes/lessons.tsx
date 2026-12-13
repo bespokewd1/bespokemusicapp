@@ -31,10 +31,10 @@ export const Route = createFileRoute("/lessons")({
 const AREAS = ["Watt", "Summerside", "Aurora", "Charlesworth"];
 
 const BENEFITS = [
-  { icon: Brain, title: "A workout for the whole brain", text: "Playing an instrument combines listening, reading and fine finger movement at once — researchers describe it as an intense multisensory experience." },
-  { icon: Sparkles, title: "Linked to sharper thinking in kids", text: "A 2022 review of 34 studies covering nearly 6,000 children and teens found learning an instrument was associated with gains in thinking skills and school achievement." },
-  { icon: Heart, title: "It’s never too late to start", text: "In one study, adults aged 61–85 with no musical background improved their verbal memory after just four months of instrument training." },
-  { icon: Smile, title: "A screen-free skill for life", text: "A guitar goes anywhere. A few chords are enough to play along with thousands of songs — at home, around a campfire or with friends." },
+  { icon: Brain, title: "Practise focus, one chord at a time", text: "Listening, keeping a beat and moving between chords give children a hands-on way to practise attention and coordination." },
+  { icon: Sparkles, title: "Build listening and memory skills", text: "Remembering a chord shape or a short melody exercises memory. Hearing differences in rhythm and pitch encourages careful listening." },
+  { icon: Heart, title: "Confidence through small wins", text: "A clear chord. A smoother change. A first song. We celebrate effort and progress, helping your child feel proud without comparing them to others." },
+  { icon: Smile, title: "Room for creativity and enjoyment", text: "Favourite songs turn practice into something personal. Guitar gives children another way to express themselves and share music with family." },
 ];
 
 function Lessons() {
@@ -92,10 +92,33 @@ function Lessons() {
 
     <section className="mt-12" aria-labelledby="guitar-benefits">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Why learn guitar?</p>
-      <h2 id="guitar-benefits" className="mt-2 font-display text-3xl font-semibold">More than a hobby.</h2>
+      <h2 id="guitar-benefits" className="mt-2 font-display text-3xl font-semibold">More than music. Small steps that help your child grow.</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">The first goal is simple: enjoy making music. Along the way, learning guitar gives your child opportunities to practise patience, listening and self-expression — at their own pace.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">{BENEFITS.map(({ icon: Icon, title, text }) => <div key={title} className="rounded-2xl border border-border bg-card p-6"><Icon className="mb-3 size-6 text-primary" aria-hidden="true" /><h3 className="font-display text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}</div>
-      <p className="mt-4 text-xs text-muted-foreground">Sources: <a className="underline" href="https://ncbi.nlm.nih.gov/pmc/articles/PMC2996135/" target="_blank" rel="noopener noreferrer">Wan & Schlaug, 2010</a> · <a className="underline" href="https://doi.org/10.1016/j.edurev.2022.100436" target="_blank" rel="noopener noreferrer">Román-Caballero et al., 2022</a> · <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7927292/" target="_blank" rel="noopener noreferrer">Guo et al., 2020</a>. Research on instrument learning in general; individual results vary.</p>
+      <details className="mt-5 rounded-2xl border border-border bg-card p-5 sm:p-6">
+        <summary className="cursor-pointer font-medium text-primary">Learn more: music and your child’s development</summary>
+        <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
+          <p>Music brings listening, movement, memory and attention together. Research has explored how music training relates to these skills, as well as language development and learning.</p>
+          <div><h3 className="font-semibold text-foreground">What the research suggests</h3><p className="mt-1">The Royal Conservatory of Music’s 2014 overview discusses studies on attention, working memory, speech and reading, and emotional development. These are findings from particular studies — not promises that guitar lessons will raise IQ or improve school grades.</p></div>
+          <div><h3 className="font-semibold text-foreground">What that means in our lessons</h3><p className="mt-1">We keep the focus on achievable musical steps, gentle repetition and songs your child enjoys. A comfortable learning experience matters more than a score or a comparison.</p></div>
+          <p>Read the source: <a className="font-medium text-primary underline" href="https://files.rcmusic.com/sites/default/files/files/RCM_MusicEducationBenefits.pdf" target="_blank" rel="noopener noreferrer">The Benefits of Music Education — The Royal Conservatory of Music (2014 PDF)</a>.</p>
+          <p className="text-xs">Research concerns music education generally, not our specific lessons. Individual experiences vary. Bespoke Music is independent and is not affiliated with or endorsed by The Royal Conservatory of Music.</p>
+        </div>
+      </details>
+      <p className="mt-4 text-sm text-muted-foreground">Learning for yourself? Adults are welcome too — the same patient, enjoyable approach applies at any starting point.</p>
       <Button asChild className="mt-6 h-12 rounded-full px-6"><a href="#lesson-inquiry">Check Availability <ArrowRight /></a></Button>
+    </section>
+
+    <section className="mt-12 rounded-3xl border border-border bg-secondary/45 p-6 sm:p-8" aria-labelledby="local-mentor">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">A familiar face, close to home</p>
+      <h2 id="local-mentor" className="mt-2 font-display text-3xl font-semibold">A nearby guitar mentor. Room to grow. No pressure.</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">You don’t need a long drive or a competitive programme to give your child a musical start. Our Watt-based instructor offers patient guidance, with time to get to know their interests and build on each small success.</p>
+      <div className="mt-6 grid gap-5 sm:grid-cols-3">
+        <div><h3 className="font-display text-lg font-semibold">Easier for your family</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Choose our nearby Watt home studio or lessons in your own home within our four service areas. Less travelling can make a weekly routine easier.</p></div>
+        <div><h3 className="font-display text-lg font-semibold">Encouragement that grows with them</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">We learn what your child enjoys, revisit tricky steps patiently and adjust the pace as they become more comfortable.</p></div>
+        <div><h3 className="font-display text-lg font-semibold">Parents are part of the journey</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">You’re welcome to stay, ask questions and talk about practice at home. No exams, grades or pressure to keep up with someone else.</p></div>
+      </div>
+      <p className="mt-6 text-sm text-muted-foreground"><strong className="text-foreground">In-home lessons only:</strong> Watt, Summerside, Aurora and Charlesworth. Outside these areas? You’re welcome at our Watt home studio, near Ellerslie.</p>
     </section>
 
     <section className="mt-12" aria-labelledby="lesson-steps">
