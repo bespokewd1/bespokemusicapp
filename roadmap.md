@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Separate /lessons page with studio rates, beginner-friendly SMS questionnaire and footer/songbook links; desktop/mobile, dark theme, validation, SMS draft and initial HTML metadata passed. Physical-device texting is not tested; visitor must send the draft.
 - [x] Public demo SSR metadata and automatic branded PNG previews; two distinct initial-HTML previews, 1200×630 dimensions and unchanged logo pixels verified.
 - [x] Save conversion prompt and remembered intent; restored-session auto-save, immediate signed-in save, duplicate protection, private-copy readback and survival after original deletion verified; 20 tests passed, mobile signup form checked without overflow. Temporary test copies removed.
 - [ ] Live demo-sharing verification — requires publishing, then a real email-confirmation/Google login journey and Facebook Sharing Debugger rescrape; provider sign-in and delivered confirmation email were not exercised in the sandbox.

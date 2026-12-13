@@ -26,6 +26,7 @@ export function SiteFooter() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-foreground">{t("Product")}</p>
           <Link to="/features" className={cls}>{t("Features")}</Link>
           <Link to="/about" className={cls}>{t("About")}</Link>
+          <Link to="/lessons" className={cls}>Guitar Lessons (Edmonton)</Link>
           <Link to="/whats-new" className={cls}>{t("What's New")}</Link>
         </nav>
         <nav aria-label={t("Community")} className="flex flex-col">

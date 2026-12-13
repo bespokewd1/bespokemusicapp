@@ -16,6 +16,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DemosRouteImport } from './routes/demos'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as LessonsRouteImport } from './routes/lessons'
 import { Route as MySongsRouteImport } from './routes/my-songs'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -65,6 +66,11 @@ const FeaturesRoute = FeaturesRouteImport.update({
 const HelpRoute = HelpRouteImport.update({
   id: '/help',
   path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonsRoute = LessonsRouteImport.update({
+  id: '/lessons',
+  path: '/lessons',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MySongsRoute = MySongsRouteImport.update({
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/demos': typeof DemosRoute
   '/features': typeof FeaturesRoute
   '/help': typeof HelpRoute
+  '/lessons': typeof LessonsRoute
   '/my-songs': typeof MySongsRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -175,6 +182,7 @@ export interface FileRoutesByTo {
   '/demos': typeof DemosRoute
   '/features': typeof FeaturesRoute
   '/help': typeof HelpRoute
+  '/lessons': typeof LessonsRoute
   '/my-songs': typeof MySongsRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/demos': typeof DemosRoute
   '/features': typeof FeaturesRoute
   '/help': typeof HelpRoute
+  '/lessons': typeof LessonsRoute
   '/my-songs': typeof MySongsRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
     | '/demos'
     | '/features'
     | '/help'
+    | '/lessons'
     | '/my-songs'
     | '/privacy'
     | '/profile'
@@ -250,6 +260,7 @@ export interface FileRouteTypes {
     | '/demos'
     | '/features'
     | '/help'
+    | '/lessons'
     | '/my-songs'
     | '/privacy'
     | '/profile'
@@ -274,6 +285,7 @@ export interface FileRouteTypes {
     | '/demos'
     | '/features'
     | '/help'
+    | '/lessons'
     | '/my-songs'
     | '/privacy'
     | '/profile'
@@ -299,6 +311,7 @@ export interface RootRouteChildren {
   DemosRoute: typeof DemosRoute
   FeaturesRoute: typeof FeaturesRoute
   HelpRoute: typeof HelpRoute
+  LessonsRoute: typeof LessonsRoute
   MySongsRoute: typeof MySongsRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
@@ -365,6 +378,13 @@ declare module '@tanstack/react-router' {
       path: '/help'
       fullPath: '/help'
       preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lessons': {
+      id: '/lessons'
+      path: '/lessons'
+      fullPath: '/lessons'
+      preLoaderRoute: typeof LessonsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-songs': {
@@ -483,6 +503,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemosRoute: DemosRoute,
   FeaturesRoute: FeaturesRoute,
   HelpRoute: HelpRoute,
+  LessonsRoute: LessonsRoute,
   MySongsRoute: MySongsRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
