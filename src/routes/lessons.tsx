@@ -43,6 +43,7 @@ function Lessons() {
     <section className="mt-12" aria-labelledby="lesson-options">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">A place to start</p>
       <h2 id="lesson-options" className="mt-2 font-display text-3xl font-semibold">Choose where you learn.</h2>
+      <p className="mt-3 text-sm text-muted-foreground">Lesson hours: Monday to Friday, from 5:00 PM onwards (Edmonton time). Share your preferred days and times, and we’ll get back to you with available openings.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-border bg-card p-6">
           <h3 className="font-display text-xl font-semibold">Watt home studio</h3><p className="mt-2 text-sm text-muted-foreground">Our home studio in southwest Edmonton, near Ellerslie.</p>
@@ -62,7 +63,7 @@ function Lessons() {
       <div className="rounded-2xl bg-secondary/55 p-6"><Music2 className="mb-3 size-6 text-primary" /><h2 className="font-display text-2xl font-semibold">Keep practising between lessons.</h2><p className="mt-3 leading-relaxed text-muted-foreground">Our Bespoke Music songbook helps you keep your chords, lyrics and tabs together, organise playlists and tune your guitar. Free during Beta — for students and anyone who loves to play.</p><Link to="/" className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-primary">Try the Songbook <ArrowRight className="size-4" /></Link></div>
     </section>
     <Inquiry />
-    <section className="mt-10 space-y-4 text-sm"><h2 className="font-display text-2xl font-semibold">Before your first lesson</h2><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">Do I need experience?</summary><p className="mt-3 text-muted-foreground">No. We welcome complete beginners, kids and adults. We start with the basics and move at your pace.</p></details><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">How do I book?</summary><p className="mt-3 text-muted-foreground">Message us first to check available weekly times. Use your real name and phone number. An inquiry is not a confirmed booking.</p></details></section>
+    <section className="mt-10 space-y-4 text-sm"><h2 className="font-display text-2xl font-semibold">Before your first lesson</h2><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">Do I need experience?</summary><p className="mt-3 text-muted-foreground">No. We welcome complete beginners, kids and adults. We start with the basics and move at your pace.</p></details><details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-medium">How do I book?</summary><p className="mt-3 text-muted-foreground">Lessons run Monday to Friday, from 5:00 PM onwards (Edmonton time). Send your preferred days and times with your real name and phone number. We’ll get back to you with available openings. An inquiry is not a confirmed booking.</p></details></section>
   </article>;
 }
 
@@ -78,6 +79,7 @@ function Inquiry() {
   }
   return <section id="lesson-inquiry" className="mt-12 scroll-mt-28 rounded-3xl border border-border bg-card p-6 sm:p-8">
     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Let’s find your starting point</p><h2 className="mt-2 font-display text-3xl font-semibold">Check lesson availability.</h2><p className="mt-3 text-muted-foreground">A few quick answers help us plan your first steps. No account needed.</p>
+    <p className="mt-3 text-sm text-muted-foreground">FYI: Monday to Friday, from 5:00 PM onwards (Edmonton time). Tell us when you’re available first, and we’ll get back to you with available openings. Your lesson time is confirmed only after we reply.</p>
     <form onSubmit={prepare} onChange={() => setSms("")} className="mt-6 space-y-5">
       <div className="grid gap-4 sm:grid-cols-2"><div className="space-y-2"><Label htmlFor="lesson-name">Your name *</Label><Input id="lesson-name" name="name" required minLength={2} maxLength={100} autoComplete="name" className="h-12" /></div><div className="space-y-2"><Label htmlFor="lesson-phone">Phone number *</Label><Input id="lesson-phone" name="phone" type="tel" required maxLength={25} autoComplete="tel" placeholder="Include your area code" className="h-12" /></div></div>
       <div className="space-y-2"><Label htmlFor="lesson-email">Email (optional)</Label><Input id="lesson-email" name="email" type="email" maxLength={254} autoComplete="email" className="h-12" /></div>
@@ -85,7 +87,8 @@ function Inquiry() {
       <Choices name="level" legend="Guitar experience" options={["No experience yet", "Know a few chords", "Returning after a break"]} />
       <Choices name="location" legend="Where would you like lessons?" options={["Watt home studio", "In-home lessons"]} />
       <Choices name="goal" legend="What would you like to learn?" options={["Play favourite songs", "Chords and strumming", "Learn for fun", "Not sure yet"]} />
-      <div className="space-y-2"><Label htmlFor="lesson-note">Preferred days, student’s age or anything else (optional)</Label><Textarea id="lesson-note" name="note" maxLength={500} rows={3} /></div>
+      <div className="space-y-2"><Label htmlFor="lesson-availability">Your preferred days & times *</Label><Input id="lesson-availability" name="availability" required minLength={2} maxLength={200} placeholder="e.g. Tuesday or Thursday after 6:00 PM" className="h-12" /><p className="text-xs text-muted-foreground">Mon–Fri, from 5:00 PM onwards. Share a few options if you can.</p></div>
+      <div className="space-y-2"><Label htmlFor="lesson-note">Student’s age or anything else (optional)</Label><Textarea id="lesson-note" name="note" maxLength={500} rows={3} /></div>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <p className="text-sm text-muted-foreground">This prepares a text to 780-263-8028. Your answers are not stored or sent here — you review and send them in your messaging app.</p>
       <Button type="submit" className="h-12 w-full rounded-full sm:w-auto sm:px-6"><MessageSquare /> Prepare My Text</Button>

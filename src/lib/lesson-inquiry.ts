@@ -8,11 +8,12 @@ export const lessonInquirySchema = z.object({
   level: z.enum(["No experience yet", "Know a few chords", "Returning after a break"]),
   location: z.enum(["Watt home studio", "In-home lessons"]),
   goal: z.enum(["Play favourite songs", "Chords and strumming", "Learn for fun", "Not sure yet"]),
+  availability: z.string().trim().min(2, "Please share your preferred days and times.").max(200),
   note: z.string().trim().max(500),
 });
 
 export function lessonSms(input: unknown) {
   const d = lessonInquirySchema.parse(input);
-  const body = ["Hi Bespoke Music! I'd like to check guitar lesson availability.", `Name: ${d.name}`, `Phone: ${d.phone}`, d.email && `Email: ${d.email}`, `Lessons for: ${d.student}`, `Experience: ${d.level}`, `Location: ${d.location}`, `Goal: ${d.goal}`, d.note && `Availability / notes: ${d.note}`].filter(Boolean).join("\n");
+  const body = ["Hi Bespoke Music! I'd like to check guitar lesson availability.", `Name: ${d.name}`, `Phone: ${d.phone}`, `Preferred availability: ${d.availability}`, d.email && `Email: ${d.email}`, `Lessons for: ${d.student}`, `Experience: ${d.level}`, `Location: ${d.location}`, `Goal: ${d.goal}`, d.note && `Notes: ${d.note}`].filter(Boolean).join("\n");
   return `sms:+17802638028?body=${encodeURIComponent(body)}`;
 }
