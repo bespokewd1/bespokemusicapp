@@ -22,6 +22,7 @@ export type Database = {
           song_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -46,6 +47,7 @@ export type Database = {
           message: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -68,6 +70,7 @@ export type Database = {
           position: number
           song_id: string
         }
+        ComputedFields: never
         Insert: {
           playlist_id: string
           position?: number
@@ -105,6 +108,7 @@ export type Database = {
           template: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -134,6 +138,7 @@ export type Database = {
           id: string
           last_active_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -158,6 +163,7 @@ export type Database = {
           song_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           played_at?: string
           song_id: string
@@ -184,6 +190,7 @@ export type Database = {
           song_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           song_id: string
@@ -206,21 +213,22 @@ export type Database = {
       }
       song_user_data: {
         Row: {
-          annotations: Json
+          annotations: NonNullable<Json>
           notes: string
           song_id: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          annotations?: Json
+          annotations?: NonNullable<Json>
           notes?: string
           song_id: string
           updated_at?: string
           user_id: string
         }
         Update: {
-          annotations?: Json
+          annotations?: NonNullable<Json>
           notes?: string
           song_id?: string
           updated_at?: string
@@ -247,17 +255,18 @@ export type Database = {
           featured: boolean
           featured_order: number | null
           id: string
-          images: Json
+          images: NonNullable<Json>
           key: string
           owner_id: string | null
           published: boolean
-          sections: Json
+          sections: NonNullable<Json>
           sort_order: number
           source_song_id: string | null
           tempo: number
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artist?: string
           bpm?: number | null
@@ -268,11 +277,11 @@ export type Database = {
           featured?: boolean
           featured_order?: number | null
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           key?: string
           owner_id?: string | null
           published?: boolean
-          sections?: Json
+          sections?: NonNullable<Json>
           sort_order?: number
           source_song_id?: string | null
           tempo?: number
@@ -289,11 +298,11 @@ export type Database = {
           featured?: boolean
           featured_order?: number | null
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           key?: string
           owner_id?: string | null
           published?: boolean
-          sections?: Json
+          sections?: NonNullable<Json>
           sort_order?: number
           source_song_id?: string | null
           tempo?: number
@@ -308,6 +317,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           scroll_speed?: number
           updated_at?: string
@@ -326,6 +336,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -343,7 +354,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_stats: { Args: never; Returns: Json }
+      admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       copy_song: {
         Args: {
           category?: string
