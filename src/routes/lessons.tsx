@@ -9,6 +9,8 @@ import { meta } from "@/components/InfoPage";
 import { useMutation } from "@tanstack/react-query";
 import { useStore } from "@/lib/store";
 import { lessonInquirySchema } from "@/lib/lesson-inquiry";
+import acousticGuitar from "@/assets/lessons-acoustic-guitar.png.asset.json";
+import electricGuitar from "@/assets/lessons-electric-guitar.png.asset.json";
 
 export const Route = createFileRoute("/lessons")({
   head: () => ({
@@ -66,6 +68,7 @@ function Lessons() {
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Bespoke Music · Guitar lessons</p>
           <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">Beginner guitar lessons in Edmonton <span className="text-primary">for kids & adults.</span></h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">Patient, step-by-step lessons on acoustic or electric guitar. Learn the songs you love — no experience needed, no exam pressure.</p>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">{["Guitar fundamentals", "Chords, strumming & rhythm", "Your favourite songs"].map(item => <li key={item} className="flex items-center gap-2"><Check className="size-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button asChild className="h-12 rounded-full px-6"><a href="#lesson-inquiry">Check Availability <ArrowRight /></a></Button>
             <Button asChild variant="outline" className="h-12 rounded-full px-6"><a href="sms:+17802638028"><MessageSquare /> Text Us</a></Button>
@@ -84,12 +87,14 @@ function Lessons() {
     <section className="mt-12" aria-labelledby="lesson-options">
       <h2 id="lesson-options" className="font-display text-3xl font-semibold">Simple rates. Close to home.</h2>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 pl-28 sm:pl-32">
+          <img src={acousticGuitar.url} alt="" width={192} height={610} loading="lazy" className="pointer-events-none absolute bottom-0 left-0 w-24 select-none sm:w-28" />
           <h3 className="font-display text-xl font-semibold">Watt home studio</h3>
           <p className="mt-4 text-3xl font-semibold">$25 <span className="text-sm font-normal text-muted-foreground">/ 30-minute lesson</span></p>
           <p className="mt-3 text-sm text-muted-foreground">Southwest Edmonton, near Ellerslie. Open to students from anywhere in the city. After your intro lesson: minimum 4 lessons per month.</p>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 pr-28 sm:pr-32">
+          <img src={electricGuitar.url} alt="" width={180} height={438} loading="lazy" className="pointer-events-none absolute bottom-0 right-0 w-24 select-none sm:w-28" />
           <h3 className="font-display text-xl font-semibold">In your home</h3>
           <p className="mt-4 text-3xl font-semibold">$120 <span className="text-sm font-normal text-muted-foreground">/ month · 4 × 30-minute lessons</span></p>
           <p className="mt-3 text-sm text-muted-foreground">Prepaid. Single lesson: $35. Minimum 4 lessons per month. Available only in:</p>
