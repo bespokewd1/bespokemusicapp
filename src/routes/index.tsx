@@ -150,6 +150,19 @@ function Landing() {
         <Button size="lg" className="mt-4 h-12 w-full rounded-full px-7 text-base sm:w-auto" onClick={signUp}>{t("Build Your Songbook")}</Button>
         <p className="mt-2 text-xs text-muted-foreground">{t("No credit card required during Beta.")}</p>
       </section>
+
+      <section className="mt-10 rounded-2xl border border-primary/25 bg-primary/5 p-5 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">{t("1-on-1 Guitar Lessons")}</p>
+            <h2 className="mt-1 font-display text-xl font-semibold sm:text-2xl">{t("Need 1-on-1 guitar lessons in Edmonton?")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("Patient, step-by-step lessons for kids and adults at our Watt home studio, or in your home in Watt, Summerside, Aurora and Charlesworth.")}</p>
+          </div>
+          <Button asChild className="h-11 shrink-0 rounded-full px-5">
+            <Link to="/lessons">{t("See Rates & Availability")}<ArrowRight className="ml-1 h-4 w-4" /></Link>
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }

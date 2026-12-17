@@ -1,7 +1,7 @@
 import { useT } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Compass, Library, ListMusic, Wrench, LayoutDashboard, LogOut, UserRound } from "lucide-react";
+import { Compass, Library, ListMusic, Wrench, LayoutDashboard, LogOut, UserRound, Guitar } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import logoH from "@/assets/bespoke-logo-horizontal.png.asset.json";
 import type { ReactNode } from "react";
@@ -53,6 +53,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2">
           {signedIn && path !== '/' && <SearchAction compact />}
           {!signedIn && <span className="hidden md:block"><ThemeToggle /></span>}
+          <Link
+            to="/lessons"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 sm:px-4 sm:text-sm"
+          >
+            <Guitar className="h-4 w-4 shrink-0" />
+            <span className="hidden sm:inline">{tr("Need 1-on-1 Guitar Lessons?")}</span>
+            <span className="sm:hidden">{tr("Lessons")}</span>
+          </Link>
           {!ready ? (
             <span className="h-9 w-20" />
           ) : signedIn ? (

@@ -345,4 +345,10 @@ export const FR: Record<string, string> = {
   "Demo songs": "Chansons de démo",
   "New here?": "Nouveau ici ?",
   "See how Bespoke Music works": "Découvrez comment fonctionne Bespoke Music",
+  "Need 1-on-1 Guitar Lessons?": "Besoin de cours de guitare individuels ?",
+  "Lessons": "Cours",
+  "1-on-1 Guitar Lessons": "Cours de guitare individuels",
+  "Need 1-on-1 guitar lessons in Edmonton?": "Besoin de cours de guitare individuels à Edmonton ?",
+  "Patient, step-by-step lessons for kids and adults at our Watt home studio, or in your home in Watt, Summerside, Aurora and Charlesworth.": "Des cours patients et progressifs pour enfants et adultes, à notre studio à domicile du quartier Watt ou chez vous dans Watt, Summerside, Aurora et Charlesworth.",
+  "See Rates & Availability": "Voir les tarifs et les disponibilités",
 };
