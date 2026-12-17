@@ -1,3 +1,4 @@
+import { lessonInquirySchema } from "@/lib/lesson-inquiry";
 import { track, trackReturnVisit } from "@/lib/track";
 import { createContext, useCallback, useContext, useEffect, useState, useRef as ReactUseRef, type ReactNode } from "react";
 import type React from "react";
@@ -50,6 +51,9 @@ const RETURN_KEY = "bm:return-to";
 const SPEED_KEY = "bm:scroll-speed";
 
 interface Store {
+  submitLessonInquiry: (input: unknown) => Promise<string>;
+  loadLessonInquiries: () => Promise<{ id: string; created_at: string; details: import("@/lib/lesson-inquiry").LessonInquiry }[]>;
+  deleteLessonInquiry: (id: string) => Promise<void>;
   ready: boolean;
   user: User | null;
   signedIn: boolean;
@@ -222,6 +226,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value: Store = {
     ready, user, signedIn: !!uid, isAdmin,
+    submitLessonInquiry: async (input) => {
+      const inquiry = lessonInquirySchema.parse(input);
+      const { data, error } = await supabase.rpc("submit_lesson_inquiry", { inquiry });
+      if (error) throw new Error(error.message.includes("five minutes") ? error.message : "We couldn’t send your inquiry. Please try again or text 780-263-8028.");
+      if (!data) throw new Error("We couldn’t confirm your inquiry. Please try again.");
+      return data;
+    },
+    loadLessonInquiries: async () => {
+      const { data, error } = await supabase.from("lesson_inquiries").select("id,created_at,details").order("created_at", { ascending: false }).order("id").limit(100);
+      if (error) throw new Error("Couldn’t load lesson inquiries.");
+      return (data ?? []).map(row => ({ ...row, details: lessonInquirySchema.parse(row.details) }));
+    },
+    deleteLessonInquiry: async (id) => {
+      const { error } = await supabase.from("lesson_inquiries").delete().eq("id", id);
+      if (error) throw new Error("Couldn’t delete the inquiry.");
+    },
     signInWithGoogle,
     signOut: async () => {
       await supabase.auth.signOut();

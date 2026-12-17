@@ -1,0 +1,2 @@
+ALTER POLICY "Owner reads lesson inquiries" ON public.lesson_inquiries USING ((SELECT public.has_role((SELECT auth.uid()),'admin')));
+ALTER POLICY "Owner deletes lesson inquiries" ON public.lesson_inquiries USING ((SELECT public.has_role((SELECT auth.uid()),'admin')));

@@ -64,6 +64,20 @@
       "when": 1797131709323,
       "tag": "0008_tighten_song_images_read",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797522592064,
+      "tag": "0009_lesson_inquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797522653027,
+      "tag": "0010_optimize_lesson_inquiry_access",
+      "breakpoints": true
     }
   ]
 }

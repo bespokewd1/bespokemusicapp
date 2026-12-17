@@ -64,6 +64,28 @@ export type Database = {
         }
         Relationships: []
       }
+      lesson_inquiries: {
+        Row: {
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          phone_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details: NonNullable<Json>
+          id?: string
+          phone_key: string
+        }
+        Update: {
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          phone_key?: string
+        }
+        Relationships: []
+      }
       playlist_songs: {
         Row: {
           playlist_id: string
@@ -376,6 +398,7 @@ export type Database = {
         Args: { playlist_ids: string[] }
         Returns: undefined
       }
+      submit_lesson_inquiry: { Args: { inquiry: Json }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "user"

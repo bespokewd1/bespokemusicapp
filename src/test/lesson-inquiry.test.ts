@@ -3,6 +3,15 @@ import { lessonInquirySchema, lessonSms } from "../lib/lesson-inquiry";
 
 const inquiry = { name: "Sam Taylor", phone: "780-555-0100", email: "", student: "My child", level: "No experience yet", location: "Watt home studio", goal: "Learn for fun", availability: "Tuesday & Thursday after 6:00 PM", note: "Age 10" };
 describe("lesson inquiry", () => {
+  it("preserves every selected answer for private admin delivery", () => {
+    const details = lessonInquirySchema.parse({ ...inquiry, name: "  Sam Taylor  ", email: "sam@example.com" });
+    expect(details).toEqual({ ...inquiry, email: "sam@example.com" });
+  });
+  it("rejects invalid lesson preferences before submission", () => {
+    expect(lessonInquirySchema.safeParse({ ...inquiry, location: "Anywhere in Edmonton" }).success).toBe(false);
+    expect(lessonInquirySchema.safeParse({ ...inquiry, student: "" }).success).toBe(false);
+    expect(lessonInquirySchema.safeParse({ ...inquiry, note: "x".repeat(501) }).success).toBe(false);
+  });
   it("prepares a studio text with the selected answers and safely encoded notes", () => {
     const url = lessonSms(inquiry);
     expect(url.startsWith("sms:+17802638028?body=")).toBe(true);

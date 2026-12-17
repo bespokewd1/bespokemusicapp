@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { siteUrl } from "@/lib/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -53,16 +54,18 @@ function AdminPage() {
     <div>
       <PageHeader eyebrow="Private" title="Admin Dashboard" />
       <Tabs defaultValue="overview">
-        <TabsList className="mb-6 h-11 w-full rounded-full bg-secondary p-1 sm:w-auto">
+        <TabsList className="mb-6 h-auto w-full flex-wrap rounded-2xl bg-secondary p-1 sm:w-auto">
           <TabsTrigger value="overview" className="flex-1 rounded-full px-4">Overview</TabsTrigger>
           <TabsTrigger value="users" className="flex-1 rounded-full px-4">Users</TabsTrigger>
           <TabsTrigger value="content" className="flex-1 rounded-full px-4">Demo songs</TabsTrigger>
           <TabsTrigger value="feedback" className="flex-1 rounded-full px-4">Feedback</TabsTrigger>
+          <TabsTrigger value="lessons" className="flex-1 rounded-full px-4">Lesson Inquiries</TabsTrigger>
         </TabsList>
         <TabsContent value="overview"><Overview /><Usage /></TabsContent>
         <TabsContent value="users"><Users /></TabsContent>
         <TabsContent value="content"><Content /></TabsContent>
         <TabsContent value="feedback"><Feedback /></TabsContent>
+        <TabsContent value="lessons"><LessonInquiries /></TabsContent>
       </Tabs>
     </div>
   );
@@ -314,4 +317,12 @@ function Usage() {
       </div>
     </section>
   );
+}
+
+function LessonInquiries() {
+  const { loadLessonInquiries, deleteLessonInquiry } = useStore();
+  const query = useQuery({ queryKey: ["lesson-inquiries"], queryFn: loadLessonInquiries });
+  if (query.isPending) return <p>Loading lesson inquiries…</p>;
+  if (query.isError) return <div><p role="alert">Couldn’t load lesson inquiries.</p><Button onClick={() => query.refetch()}>Try Again</Button></div>;
+  return <section aria-label="Lesson inquiries"><h2 className="mb-4 font-display text-2xl font-semibold">Lesson Inquiries</h2><Button variant="outline" onClick={() => query.refetch()} className="mb-4">Refresh Inquiries</Button><p className="mb-4 text-sm text-muted-foreground">Latest 100 inquiries. Contact the visitor to confirm availability. No lessons are automatically booked.</p>{!query.data.length && <p>No lesson inquiries yet.</p>}<div className="grid gap-4">{query.data.map(({ id, created_at, details: d }) => <article key={id} className="rounded-2xl border border-border bg-card p-5"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-semibold">{d.name}</h3><time className="text-xs text-muted-foreground">{new Date(created_at).toLocaleString()}</time></div><div className="mt-3 flex flex-wrap gap-4 text-sm"><a className="text-primary underline" href={`tel:${d.phone.replace(/[^+\d]/g, "")}`}>{d.phone}</a>{d.email && <a className="break-all text-primary underline" href={`mailto:${d.email}`}>{d.email}</a>}</div><dl className="mt-4 grid gap-2 text-sm">{[["Availability", d.availability], ["Student", d.student], ["Experience", d.level], ["Location", d.location], ["Goal", d.goal], ["Notes", d.note]].map(([label, value]) => value && <div key={label}><dt className="font-medium">{label}</dt><dd className="whitespace-pre-wrap break-words text-muted-foreground">{value}</dd></div>)}</dl><Button variant="ghost" className="mt-4 text-destructive" onClick={async () => { if (!window.confirm("Delete this lesson inquiry?")) return; try { await deleteLessonInquiry(id); await query.refetch(); } catch { toast.error("Couldn’t delete inquiry"); } }}>Delete Inquiry</Button></article>)}</div></section>;
 }

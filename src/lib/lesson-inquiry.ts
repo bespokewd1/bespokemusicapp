@@ -12,6 +12,8 @@ export const lessonInquirySchema = z.object({
   note: z.string().trim().max(500),
 });
 
+export type LessonInquiry = z.infer<typeof lessonInquirySchema>;
+
 export function lessonSms(input: unknown) {
   const d = lessonInquirySchema.parse(input);
   const body = ["Hi Bespoke Music! I'd like to check guitar lesson availability.", `Name: ${d.name}`, `Phone: ${d.phone}`, `Preferred availability: ${d.availability}`, d.email && `Email: ${d.email}`, `Lessons for: ${d.student}`, `Experience: ${d.level}`, `Location: ${d.location}`, `Goal: ${d.goal}`, d.note && `Notes: ${d.note}`].filter(Boolean).join("\n");

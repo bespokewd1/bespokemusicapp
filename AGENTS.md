@@ -35,4 +35,4 @@
 - Public sharing and per-page SEO addresses use src/lib/site.ts; auth redirects remain current-origin and sitemap lists public static pages only — keeps domain changes centralized without exposing personal collection IDs.
 - About and footer reuse FeedbackDialog and the store's existing sign-in dialog; the tested About invitation predicate waits for account readiness so members never see a signup prompt.
 - Chunk recovery also handles null React dispatchers only when a dev stack proves mixed dependency versions; bounded reloads refresh stale graphs without masking normal hook bugs.
-- Guitar lessons live on a separate /lessons route; the initial inquiry questionnaire prepares a validated SMS draft, explicitly requiring the visitor to send it, so lesson marketing does not alter songbook data or authentication.
+- Guitar lessons stay separate from songbook data; the store submits validated inquiries through a bounded public RPC into an owner-only RLS table, so visitors need no account and only the administrator sees contact information.

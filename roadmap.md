@@ -1,4 +1,5 @@
 # Roadmap
+- [x] $25 introductory studio lesson, top sign-up pill and private admin inquiry submission; real public submission, owner readback, anonymous-read denial, repeat limit, test cleanup and mobile layout/navigation passed; 5 inquiry tests passed. Email delivery is not enabled.
 - [x] Separate /lessons page with studio rates, beginner-friendly SMS questionnaire and footer/songbook links; desktop/mobile, dark theme, validation, SMS draft and initial HTML metadata passed. Physical-device texting is not tested; visitor must send the draft.
 - [x] Public demo SSR metadata and automatic branded PNG previews; two distinct initial-HTML previews, 1200×630 dimensions and unchanged logo pixels verified.
 - [x] Save conversion prompt and remembered intent; restored-session auto-save, immediate signed-in save, duplicate protection, private-copy readback and survival after original deletion verified; 20 tests passed, mobile signup form checked without overflow. Temporary test copies removed.

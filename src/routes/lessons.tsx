@@ -6,7 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { meta } from "@/components/InfoPage";
-import { lessonInquirySchema, lessonSms } from "@/lib/lesson-inquiry";
+import { useMutation } from "@tanstack/react-query";
+import { useStore } from "@/lib/store";
+import { lessonInquirySchema } from "@/lib/lesson-inquiry";
 
 export const Route = createFileRoute("/lessons")({
   head: () => ({
@@ -41,7 +43,7 @@ function Lessons() {
   return <article className="mx-auto max-w-5xl">
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm">
       <span className="flex items-center gap-2 text-muted-foreground"><MapPin className="size-4" /> Watt · Summerside · Aurora · Charlesworth</span>
-      <Link to="/" className="inline-flex min-h-11 items-center gap-2 font-medium text-primary">Open Songbook <ArrowRight className="size-4" /></Link>
+      <div className="flex flex-wrap items-center gap-3"><a href="#lesson-inquiry" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground">Ready to sign up? <ArrowRight className="size-4" /></a><Link to="/" className="inline-flex min-h-11 items-center gap-2 font-medium text-primary">Open Songbook <ArrowRight className="size-4" /></Link></div>
     </div>
     <section className="overflow-hidden rounded-3xl border border-border bg-secondary/45 p-6 sm:p-10 lg:p-12">
       <div className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
@@ -64,6 +66,14 @@ function Lessons() {
       </div>
     </section>
 
+    <section className="mt-8 rounded-2xl border border-primary/30 bg-secondary/45 p-6 sm:p-8" aria-labelledby="intro-lesson">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Start with one lesson</p>
+      <h2 id="intro-lesson" className="mt-2 font-display text-2xl font-semibold">Try a $25 introductory guitar lesson.</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Enjoy a 30-minute lesson at our Watt home studio. Meet your instructor, try your first chords and see how it feels before committing to a monthly routine. Kids and adults welcome — no experience needed.</p>
+      <p className="mt-3 text-sm text-muted-foreground">One introductory studio lesson, with no monthly commitment. Subject to availability, Monday–Friday from 5:00 PM onwards.</p>
+      <Button asChild className="mt-5 h-12 rounded-full px-6"><a href="#lesson-inquiry">Ask About an Intro Lesson <ArrowRight /></a></Button>
+    </section>
+
     <section className="mt-12" aria-labelledby="lesson-options">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">A place to start</p>
       <h2 id="lesson-options" className="mt-2 font-display text-3xl font-semibold">Choose where you learn.</h2>
@@ -72,7 +82,7 @@ function Lessons() {
         <div className="rounded-2xl border border-border bg-card p-6">
           <h3 className="font-display text-xl font-semibold">Watt home studio</h3><p className="mt-2 text-sm text-muted-foreground">Our home studio in southwest Edmonton, near Ellerslie.</p>
           <p className="mt-5 text-3xl font-semibold">$25 <span className="text-sm font-normal text-muted-foreground">/ 30-minute lesson</span></p>
-          <p className="mt-3 text-sm text-muted-foreground">Minimum 4 lessons per month. Message first for availability.</p>
+          <p className="mt-3 text-sm text-muted-foreground">After your introductory lesson: minimum 4 lessons per month. Message first for availability.</p>
         </div>
         <div className="rounded-2xl border border-primary/30 bg-card p-6">
           <h3 className="font-display text-xl font-semibold">In your home</h3><p className="mt-2 text-sm text-muted-foreground">We come to you in Watt, Summerside, Aurora or Charlesworth.</p>
@@ -123,7 +133,7 @@ function Lessons() {
 
     <section className="mt-12" aria-labelledby="lesson-steps">
       <h2 id="lesson-steps" className="font-display text-3xl font-semibold">Getting started is simple.</h2>
-      <ol className="mt-6 grid gap-4 sm:grid-cols-3">{[["Tell us when you’re free", "Answer a few quick questions and share your preferred weekday evenings."], ["We reply with openings", "We text you back with lesson times that match — no obligation."], ["Start playing", "Your first lesson covers holding, tuning and your very first chords."]].map(([title, text], i) => <li key={title} className="rounded-2xl border border-border bg-card p-6"><span className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{i + 1}</span><h3 className="mt-4 font-display text-lg font-semibold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{text}</p></li>)}</ol>
+      <ol className="mt-6 grid gap-4 sm:grid-cols-3">{[["Tell us when you’re free", "Answer a few quick questions and share your preferred weekday evenings."], ["We reply with openings", "We contact you with lesson times that match — no obligation."], ["Start playing", "Your first lesson covers holding, tuning and your very first chords."]].map(([title, text], i) => <li key={title} className="rounded-2xl border border-border bg-card p-6"><span className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{i + 1}</span><h3 className="mt-4 font-display text-lg font-semibold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{text}</p></li>)}</ol>
     </section>
 
     <section className="mt-12 grid gap-8 md:grid-cols-2">
@@ -137,18 +147,19 @@ function Lessons() {
 
 function Inquiry() {
   const [error, setError] = useState("");
-  const [sms, setSms] = useState("");
+  const { submitLessonInquiry } = useStore();
+  const submission = useMutation({ mutationFn: submitLessonInquiry });
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
     const result = lessonInquirySchema.safeParse(data);
-    if (!result.success) { setError(result.error.issues[0]?.message ?? "Please check your answers."); setSms(""); return; }
-    setError(""); setSms(lessonSms(result.data));
+    if (!result.success) { setError(result.error.issues[0]?.message ?? "Please check your answers."); return; }
+    setError(""); submission.mutate(result.data);
   }
   return <section id="lesson-inquiry" className="mt-12 scroll-mt-28 rounded-3xl border border-border bg-card p-6 sm:p-8">
-    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Let’s find your starting point</p><h2 className="mt-2 font-display text-3xl font-semibold">Check lesson availability.</h2><p className="mt-3 text-muted-foreground">A few quick answers help us plan your first steps. No account needed.</p>
+    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Let’s find your starting point</p><h2 className="mt-2 font-display text-3xl font-semibold">Sign up for lesson availability.</h2><p className="mt-3 text-muted-foreground">A few quick answers help us plan your first steps. No account needed.</p>
     <p className="mt-3 text-sm text-muted-foreground">FYI: Monday to Friday, from 5:00 PM onwards (Edmonton time). Tell us when you’re available first, and we’ll get back to you with available openings. Your lesson time is confirmed only after we reply.</p>
-    <form onSubmit={prepare} onChange={() => setSms("")} className="mt-6 space-y-5">
+    <form onSubmit={prepare} onChange={() => { if (!submission.isPending) submission.reset(); }} className="mt-6 space-y-5">
       <div className="grid gap-4 sm:grid-cols-2"><div className="space-y-2"><Label htmlFor="lesson-name">Your name *</Label><Input id="lesson-name" name="name" required minLength={2} maxLength={100} autoComplete="name" className="h-12" /></div><div className="space-y-2"><Label htmlFor="lesson-phone">Phone number *</Label><Input id="lesson-phone" name="phone" type="tel" required maxLength={25} autoComplete="tel" placeholder="Include your area code" className="h-12" /></div></div>
       <div className="space-y-2"><Label htmlFor="lesson-email">Email (optional)</Label><Input id="lesson-email" name="email" type="email" maxLength={254} autoComplete="email" className="h-12" /></div>
       <Choices name="student" legend="Who are lessons for?" options={["My child", "Myself", "Family"]} />
@@ -158,9 +169,10 @@ function Inquiry() {
       <div className="space-y-2"><Label htmlFor="lesson-availability">Your preferred days & times *</Label><Input id="lesson-availability" name="availability" required minLength={2} maxLength={200} placeholder="e.g. Tuesday or Thursday after 6:00 PM" className="h-12" /><p className="text-xs text-muted-foreground">Mon–Fri, from 5:00 PM onwards. Share a few options if you can.</p></div>
       <div className="space-y-2"><Label htmlFor="lesson-note">Student’s age or anything else (optional)</Label><Textarea id="lesson-note" name="note" maxLength={500} rows={3} /></div>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      <p className="text-sm text-muted-foreground">This prepares a text to 780-263-8028. Your answers are not stored or sent here — you review and send them in your messaging app.</p>
-      <Button type="submit" className="h-12 w-full rounded-full sm:w-auto sm:px-6"><MessageSquare /> Prepare My Text</Button>
-      {sms && <div role="status" className="rounded-xl border border-primary/30 bg-secondary p-4"><p className="mb-3 text-sm">Your text is ready. Open your messaging app, review it, then tap Send.</p><Button asChild className="h-12 rounded-full"><a href={sms}>Open Text Message <ArrowRight /></a></Button><p className="mt-3 text-xs text-muted-foreground">No texting app on this device? Call us instead. Nothing has been sent yet.</p></div>}
+      <p className="text-sm text-muted-foreground">Your answers are sent privately to Bespoke Music so we can contact you about lessons. No payment or account is needed. This is an inquiry, not a confirmed booking.</p>
+      <Button type="submit" disabled={submission.isPending || submission.isSuccess} className="h-12 w-full rounded-full sm:w-auto sm:px-6"><MessageSquare /> {submission.isPending ? "Sending…" : submission.isSuccess ? "Inquiry Sent" : "Send Lesson Inquiry"}</Button>
+      {submission.isError && <p role="alert" className="text-sm text-destructive">{submission.error.message}</p>}
+      {submission.isSuccess && <div role="status" className="rounded-xl border border-primary/30 bg-secondary p-4"><p className="font-semibold">Thanks! Your lesson inquiry has been sent.</p><p className="mt-2 text-sm">We’ll get back to you about openings that match your availability. No lesson is booked until we confirm it with you.</p></div>}
     </form>
     <a href="tel:+17802638028" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary"><Phone className="size-4" /> Prefer to call? 780-263-8028</a>
   </section>;
