@@ -39,3 +39,4 @@
 - [x] Playlist "New song", tab blocks, section detection, chord hover, Space to play
 - [ ] Later: capo 0–12, themes, Delete Account button
 - [x] My Profile page (name/email/member since, collection stats, preferences, cloud+backup, support, sign out) — profile.tsx, account menu slimmed; EN-only beta keeps language selector hidden (reported)
+- [x] 1-on-1 guitar lessons capsule in the header (signed in and signed out) plus a landing-page callout banner; desktop/phone checks, no horizontal overflow, and navigation to /lessons verified.
