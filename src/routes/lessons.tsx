@@ -11,10 +11,25 @@ import { useStore } from "@/lib/store";
 import { lessonInquirySchema } from "@/lib/lesson-inquiry";
 import acousticGuitar from "@/assets/lessons-acoustic-guitar.png.asset.json";
 import electricGuitar from "@/assets/lessons-electric-guitar.png.asset.json";
+import shareImage from "@/assets/guitar-lessons-share.jpg.asset.json";
+import { siteUrl } from "@/lib/site";
+
+const SHARE_IMAGE = siteUrl(shareImage.url);
+const BASE_HEAD = meta("Beginner Guitar Lessons in Edmonton for Kids & Adults", "Patient, step-by-step guitar lessons in southwest & southeast Edmonton. Watt home studio from $25, or in-home in Watt, Summerside, Aurora & Charlesworth.", "/lessons");
 
 export const Route = createFileRoute("/lessons")({
   head: () => ({
-    ...meta("Beginner Guitar Lessons in Edmonton for Kids & Adults", "Patient, step-by-step guitar lessons in southwest & southeast Edmonton. Watt home studio from $25, or in-home in Watt, Summerside, Aurora & Charlesworth.", "/lessons"),
+    ...BASE_HEAD,
+    meta: [
+      ...BASE_HEAD.meta.filter(tag => !("name" in tag && tag.name === "twitter:card")),
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:alt", content: "Bespoke Music guitar lessons for kids and adults — $25 30-minute lesson, beginners welcome, SW & SE Edmonton" },
+      { name: "twitter:image", content: SHARE_IMAGE },
+    ],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
