@@ -170,6 +170,7 @@ export const FR: Record<string, string> = {
   "Performance Set": "Set de spectacle",
   "A setlist ready for the stage": "Un programme prêt pour la scène",
   "Your playlists": "Vos listes de lecture",
+  "Reorder": "Réordonner",
   "No description": "Aucune description",
   "Create a custom playlist": "Créer une liste personnalisée",
   "New playlist": "Nouvelle liste de lecture",
